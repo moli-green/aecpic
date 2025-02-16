@@ -10,3 +10,8 @@ python -m pip install requests
 
 python -m pip install pillow
 
+python -m pip install pillow-avif-plugin
+
+python -m pip install magika==0.6.1rc1
+
+
