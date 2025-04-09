@@ -1,17 +1,20 @@
-# aecpic
+**aecpic**
 
 Anvil extension that downloads an image and sets it as the background.
 
 ----
 
-There are some Python packages required to run this command, so install them as follows:
+# run(no install)
 
-python -m pip install requests
+```
+# in Anvil
+pipx run git+https://moli-git.zapto.org/moli/aecpic https://moli-green.xyz
+```
 
-python -m pip install pillow
+# install
 
-python -m pip install pillow-avif-plugin
-
-python -m pip install magika==0.6.1rc1
-
-
+```
+pipx install git+https://moli-git.zapto.org/moli/aecpic
+# in Anvil
+aecpic https://moli-green.xyz/img.webp
+```

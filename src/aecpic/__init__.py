@@ -1,21 +1,16 @@
-#!/usr/bin/env PYTHONUTF8=1 python3
-
 '''
 get a picture at some url in use curl, then open new anvil window and set the picture to background picture on to the window.
-
-author: moli
 '''
 
 import sys
 import os
 import subprocess
 import tempfile
-import requests
 import json
-import mimetypes
+import click
+import requests
 from PIL import Image
 import pillow_avif
-import argparse
 from magika import Magika
 
 def getSuffix(byts):
@@ -145,17 +140,15 @@ def anvil_Pic(host='localhost', url=None):
     if r.status_code != requests.codes.ok:
         raise RuntimeError(f'status code: {r.status_code}')
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser(
-            description='Downlowad Url Image and Set Anvil Picture.')
-    p.add_argument('--host', default='localhost', help='Hostname')
-    p.add_argument('url', help='Image URL')
-    arg = p.parse_args()
-    host = arg.host
+@click.command()
+@click.option('--host', default='localhost', help='host name')
+@click.argument('url')
+def cli(host, url):
+    '''Open the Image for URL in Anvil.'''
 
     if 'ANVIL_API_PORT' not in os.environ:
         print('not in Anvil.')
         sys.exit(1)
-    
-    anvil_Pic(host, arg.url)
+
+    anvil_Pic(host, url)
 
