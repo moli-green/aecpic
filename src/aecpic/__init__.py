@@ -1,10 +1,9 @@
 '''
-get a picture at some url in use curl, then open new anvil window and set the picture to background picture on to the window.
+It download an image useing HTTP or HTTPS protocol, Download the image file from URL, and set it as background of Anvil Editor window.
 '''
 
 import sys
 import os
-import subprocess
 import tempfile
 import json
 import click
@@ -45,18 +44,21 @@ def download(url):
     >>> assert r != ''
     '''
 
-    cr = subprocess.run(['curl', url], capture_output = True)
-    if cr.returncode != 0:
-        raise RuntimeError('Downlad failed.')
+    r = requests.get(url)
+    suffix = getSuffix(r.content)
 
-    suffix = getSuffix(cr.stdout)
+    #cr = subprocess.run(['curl', url], capture_output = True)
+    #if cr.returncode != 0:
+    #    raise RuntimeError('Downlad failed.')
+    #
+    #suffix = getSuffix(cr.stdout)
+
     filename = None
-
     with tempfile.NamedTemporaryFile(
             mode='wb',
             delete=False,
             suffix=suffix) as f:
-        f.write(cr.stdout)
+        f.write(r.content)
         filename = f.name
     return filename
 
