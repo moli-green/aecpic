@@ -9,6 +9,8 @@ Anvil extension that downloads an image and sets it as the background.
 
 # Install
 
+To install it, use [pipx](https://pipx.pypa.io/stable/).
+
 ```
 pipx install git+https://moli-git.zapto.org/moli/aecpic.git
 ```
